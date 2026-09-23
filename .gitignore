@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 本地编译产物，换机器后重新 colcon build
+ros/build/
+ros/install/
+ros/log/
+
+# 模型和权重。多个文件超过 GitHub 单文件 100MB 限制，运行时再下载
+speech/model/
+speech/*.zip
+weights/
+*.pt
+mobileclip2_b.ts
+dmp.zip
+
+# 带密钥和旧路径的备份副本
+*复件*
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Experiment data
+data/pouring/
+artifacts/pouring/
+*.mp4
+*.avi
+*.bag
+.TimeRecord
+.TimeRecord

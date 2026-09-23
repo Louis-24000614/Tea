@@ -1,0 +1,136 @@
+================================================================================
+                     RealMan Driver (rm_driver) ROS Topics Reference
+================================================================================
+
+【一、基础运动控制 (Motion Control)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/rm_driver/movej_cmd                    | Cmd     | 关节空间运动 (Move Joint)
+/rm_driver/movej_result                 | Result  | 关节运动结果反馈
+/rm_driver/movej_p_cmd                  | Cmd     | 关节空间规划运动 (Move Joint Planned) - 推荐
+/rm_driver/movej_p_result               | Result  | 关节规划运动结果反馈
+/rm_driver/movel_cmd                    | Cmd     | 笛卡尔空间直线运动 (Move Linear)
+/rm_driver/movel_result                 | Result  | 直线运动结果反馈
+/rm_driver/movec_cmd                    | Cmd     | 圆弧运动 (Move Circular)
+/rm_driver/movec_result                 | Result  | 圆弧运动结果反馈
+/rm_driver/movep_canfd_cmd              | Cmd     | 笛卡尔空间规划运动 (CANFD总线)
+/rm_driver/movej_canfd_cmd              | Cmd     | 关节空间运动 (CANFD总线)
+/rm_driver/movej_p_canfd_cmd            | Cmd     | 关节空间规划运动 (CANFD总线)
+/rm_driver/move_stop_cmd                | Cmd     | 紧急停止/暂停当前运动
+/rm_driver/move_stop_result             | Result  | 停止运动结果反馈
+
+【二、夹爪与末端工具控制 (Gripper & Tool)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/rm_driver/set_gripper_position_cmd     | Cmd     | 设置夹爪位置 (0-1 或 0-1000)
+/rm_driver/set_gripper_position_result  | Result  | 夹爪位置设置结果
+/rm_driver/set_gripper_pick_cmd         | Cmd     | 夹爪抓取/释放预设动作
+/rm_driver/set_gripper_pick_result      | Result  | 夹爪抓取结果
+/rm_driver/set_hand_angle_cmd           | Cmd     | 设置夹爪角度
+/rm_driver/set_hand_angle_result        | Result  | 夹爪角度设置结果
+/rm_driver/set_hand_force_cmd           | Cmd     | 设置夹爪力控参数
+/rm_driver/set_hand_force_result        | Result  | 夹爪力控设置结果
+/rm_driver/set_hand_posture_cmd         | Cmd     | 设置夹爪姿态/模式
+/rm_driver/set_hand_posture_result      | Result  | 夹爪姿态设置结果
+/rm_driver/set_hand_seq_cmd             | Cmd     | 设置夹爪动作序列
+/rm_driver/set_hand_seq_result          | Result  | 夹爪动作序列结果
+/rm_driver/set_hand_speed_cmd           | Cmd     | 设置夹爪运动速度
+/rm_driver/set_hand_speed_result        | Result  | 夹爪速度设置结果
+/rm_driver/set_tool_voltage_cmd         | Cmd     | 设置末端工具电压
+/rm_driver/set_tool_voltage_result      | Result  | 末端电压设置结果
+
+【三、力控与柔顺控制 (Force Control)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/rm_driver/start_force_position_move_cmd| Cmd     | 启动力控位置移动模式
+/rm_driver/start_force_position_move_res| Result  | 启动力控模式结果
+/rm_driver/stop_force_position_move_cmd | Cmd     | 停止力控位置移动
+/rm_driver/stop_force_position_move_res | Result  | 停止力控移动结果
+/rm_driver/stop_force_position_cmd      | Cmd     | 停止力控位置 (别名)
+/rm_driver/stop_force_position_result   | Result  | 停止力控结果
+/rm_driver/force_position_move_joint_cmd| Cmd     | 力位混合控制 (关节空间)
+/rm_driver/force_position_move_joint_res| Result  | 力位混合控制结果
+/rm_driver/set_force_position_cmd       | Cmd     | 设置力控参数 (刚度/阻尼/力)
+/rm_driver/set_force_position_result    | Result  | 力控参数设置结果
+/rm_driver/clear_force_data_cmd         | Cmd     | 力传感器数据清零
+/rm_driver/clear_force_data_result      | Result  | 力传感器清零结果
+/rm_driver/udp_one_force                | UDP     | 单轴力传感器原始数据
+/rm_driver/udp_one_zero_force           | UDP     | 单轴零力数据 (校准后)
+/rm_driver/udp_six_force                | UDP     | 六维力传感器原始数据 (Fx,Fy,Fz,Mx,My,Mz)
+/rm_driver/udp_six_zero_force           | UDP     | 六维零力数据 (校准后)
+
+【四、坐标系与工作空间 (Coordinate & Workspace)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/rm_driver/get_curr_workFrame_cmd       | Cmd     | 获取当前工作坐标系
+/rm_driver/get_curr_workFrame_result    | Result  | 当前工作坐标系结果
+/rm_driver/change_work_frame_cmd        | Cmd     | 切换工作坐标系
+/rm_driver/change_work_frame_result     | Result  | 切换坐标系结果
+/rm_driver/get_all_work_frame_cmd       | Cmd     | 获取所有工作坐标系
+/rm_driver/get_all_work_frame_result    | Result  | 所有工作坐标系结果
+/rm_driver/get_all_tool_frame_cmd       | Cmd     | 获取所有工具坐标系
+/rm_driver/get_all_tool_frame_result    | Result  | 所有工具坐标系结果
+/rm_driver/get_current_tool_frame_cmd   | Cmd     | 获取当前工具坐标系
+/rm_driver/get_current_tool_frame_result| Result  | 当前工具坐标系结果
+/rm_driver/udp_arm_coordinate           | UDP     | 机械臂坐标信息 (实时流)
+
+【五、状态查询与监控 (State & Monitoring)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/joint_states                           | Topic   | 标准关节状态 (位置/速度/力矩)
+/rm_driver/get_current_arm_state_cmd    | Cmd     | 获取机械臂全状态 (触发)
+/rm_driver/get_current_arm_state_result | Result  | 机械臂全状态 (位置/关节角/电流)
+/rm_driver/get_current_arm_original_sta | Result  | 机械臂原始状态 (被动推送?)
+/rm_driver/udp_arm_position             | UDP     | 机械臂末端位置 (XYZ, 实时流)
+/rm_driver/udp_arm_err                  | UDP     | 机械臂错误状态 (实时流)
+/rm_driver/udp_joint_error_code         | UDP     | 关节错误码 (实时流)
+/rm_driver/udp_sys_err                  | UDP     | 系统错误 (实时流)
+/rm_driver/get_lift_state_cmd           | Cmd     | 获取升降轴状态 (如有)
+/rm_driver/get_lift_state_result        | Result  | 升降轴状态结果
+
+【六、系统配置与维护 (System Config)】
+--------------------------------------------------------------------------------
+Topic Name                              | Type    | Function
+--------------------------------------------------------------------------------
+/rm_driver/set_joint_err_clear_cmd      | Cmd     | 清除关节错误状态
+/rm_driver/set_joint_err_clear_result   | Result  | 清除错误结果
+/rm_driver/set_lift_height_cmd          | Cmd     | 设置升降轴高度
+/rm_driver/set_lift_height_result       | Result  | 升降高度设置结果
+/rm_driver/set_lift_speed_cmd           | Cmd     | 设置升降轴速度
+/rm_driver/set_lift_speed_result        | Result  | 升降速度设置结果
+/rm_driver/set_realtime_push_cmd        | Cmd     | 启用实时数据推送
+/rm_driver/set_realtime_push_result     | Result  | 启用推送结果
+/rm_driver/get_realtime_push_cmd        | Cmd     | 获取实时推送状态
+/rm_driver/get_realtime_push_result     | Result  | 获取推送状态结果
+/rm_driver/get_arm_software_version_cmd | Cmd     | 获取机械臂固件版本
+/rm_driver/get_arm_software_version_res | Result  | 固件版本结果
+/parameter_events                       | Topic   | ROS 参数事件
+/rosout                                 | Topic   | ROS 系统日志
+
+================================================================================
+【常用场景速查】
+================================================================================
+1. 让机械臂动起来：
+   - 发布: /rm_driver/movej_p_cmd (Movej Planned)
+   - 订阅: /rm_driver/movej_p_result (等待 True)
+
+2. 控制夹爪：
+   - 方案A (推荐): 发布 /rm_driver/set_gripper_position_cmd
+   - 方案B (原有): 调用 Service /omnipicker_control
+
+3. 实时监控位置 (比 TF 快)：
+   - 订阅: /rm_driver/udp_arm_position
+
+4. 力控抓取/倾倒：
+   - 订阅: /rm_driver/udp_six_force (读取六维力)
+   - 发布: /rm_driver/start_force_position_move_cmd (进入力控模式)
+
+5. 紧急停止：
+   - 发布: /rm_driver/move_stop_cmd
+
+================================================================================

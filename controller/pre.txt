@@ -1,0 +1,12 @@
+sudo chmod 666 /dev/ttyUSB0
+source "$(cd "$(dirname "$0")/../ros/install" && pwd)/setup.bash" 
+python - <<'PY'
+import sounddevice as sd
+
+print(sd.query_devices())
+
+print("\n====== 输入设备列表 ======")
+for i, dev in enumerate(sd.query_devices()):
+    if dev["max_input_channels"] > 0:
+        print(i, dev["name"], "channels:", dev["max_input_channels"])
+PY
