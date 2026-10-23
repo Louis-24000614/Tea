@@ -34,3 +34,27 @@ artifacts/pouring/
 *.bag
 .TimeRecord
 .TimeRecord
+
+# PourWorld collaboration: research assets remain local.
+analysis/
+data/
+artifacts/
+checkpoints/
+vendor/
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.pkl
+*.db3
+*.zip
+*.tar.gz
+*.pem
+*.key
+.ssh/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+env/

@@ -1,0 +1,3 @@
+# CPU-only interface tests and offline replay. No torch/ROS/GPU required.
+numpy>=1.24,<3
+Pillow>=10,<13

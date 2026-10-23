@@ -1,0 +1,18 @@
+name: Temporal interface
+on:
+  pull_request:
+  push:
+    branches: [feature/temporal-estimation, feature/predictive-control]
+permissions:
+  contents: read
+jobs:
+  cpu-interface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-collaboration.txt
+      - run: python -m unittest discover -s tests -p test_system_s1.py -v
+      - run: python -m unittest discover -s tests -p test_temporal_collaboration.py -v
